@@ -391,7 +391,7 @@ def main(argv=None):
     run = sub.add_parser("run", help="wrap a command and record it")
     run.add_argument("--log", default=DEFAULT_LOG)
     run.add_argument("--session", default="")
-    run.add_argument("command", nargs=argparse.REMAINDER)
+    run.add_argument("cmd", nargs=argparse.REMAINDER)
 
     demo = sub.add_parser("demo", help="generate a demo dashboard")
     demo.add_argument("--html", default=DEFAULT_HTML)
@@ -414,7 +414,7 @@ def main(argv=None):
         return 0
 
     if args.command == "run":
-        command = args.command
+        command = args.cmd
         if command and command[0] == "--":
             command = command[1:]
         if not command:

@@ -79,7 +79,7 @@ class AgentFlightRecorderTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             log = os.path.join(tmp, "runs.jsonl")
             with contextlib.redirect_stderr(io.StringIO()):
-                code = afr.run_command(["/usr/bin/true"], log, "test")
+                code = afr.run_command([sys.executable, "-c", "pass"], log, "test")
             self.assertEqual(code, 0)
             with open(log, encoding="utf-8") as fh:
                 record = json.loads(fh.read().strip())
